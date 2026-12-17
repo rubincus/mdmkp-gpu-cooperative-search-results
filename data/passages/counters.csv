@@ -1,4 +1,4 @@
-instance,seed,walk_steps,walk_infeasible,productive_steps,returns_record,returns_plain,abandoned
+instance,seed,walk_steps,walk_infeasible,productive_steps,returns_incumbent,returns_plain,abandoned
 4-0.25-P,1,796231,508170,35676,102,138787,100
 4-0.25-P,2,812189,509867,43127,119,142841,91
 4-0.25-P,3,809762,506664,39138,102,142640,103

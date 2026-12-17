@@ -1,0 +1,16 @@
+COTS for the multi-demand multidimensional knapsack problem - executable distribution, version 1.0.0
+Copyright (c) 2026 José García and Luis Rojas-Valdivia, Pontificia Universidad Católica de Valparaíso.
+
+Permission is granted, free of charge, to any person to use these executable programs for research, teaching and
+evaluation, including the reproduction of the results of the article that describes them and the comparison with
+other methods, and to redistribute unmodified copies of this distribution together with this notice.
+
+The programs may not be decompiled, disassembled or otherwise reverse engineered, except to the extent that
+applicable law expressly permits it, and may not be used in commercial products or services without the written
+permission of the copyright holders.
+
+Publications that use these programs should cite the article.
+
+THE PROGRAMS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE PROGRAMS.

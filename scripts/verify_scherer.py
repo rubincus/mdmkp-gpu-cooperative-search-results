@@ -9,7 +9,8 @@ of items, and compares the profit with the best-found value of the file (profits
 It also rebuilds the integer instance that COTS-GPU solved and checks its SHA-256: coefficients and right-hand sides
 multiplied by 1000, capacity coefficients rounded up and capacities down, demand coefficients rounded down and demands
 up, and profits rounded to the nearest integer, so that every selection feasible for the integer instance is feasible
-for the original one.
+for the original one. The solutions of the variants run on these instances (solutions/scherer_mechanisms.csv) are
+checked in the same way against data/scherer/mechanisms.csv.
 
 Usage:
     python scripts/verify_scherer.py
@@ -184,9 +185,36 @@ def main():
             if counted != (int(r['neighbourhood_size']), int(r['feasible_neighbours']), int(r['improving_neighbours'])):
                 fail(f'instance {s["id"]}: recounted {counted}')
             recount += 1
+    # the variants run on these instances (data/scherer/mechanisms.csv)
+    mech_good, mech_solutions = 0, []
+    if (DATA / 'scherer' / 'mechanisms.csv').exists():
+        mech = {(r['id'], r['variant'], r['seed']): r for r in read_csv(DATA / 'scherer' / 'mechanisms.csv')}
+        mech_solutions = read_csv(ROOT / 'solutions' / 'scherer_mechanisms.csv')
+        if sorted(mech) != sorted((s['id'], s['variant'], s['seed']) for s in mech_solutions):
+            fail('the runs and the solutions of the variants do not correspond one to one')
+        for s in mech_solutions:
+            key = f"variant {s['variant']}, instance {s['id']}, seed {s['seed']}"
+            r, inst = mech.get((s['id'], s['variant'], s['seed'])), instances.get(int(s['id']))
+            if r is None or inst is None:
+                fail(f'{key}: no run or no instance')
+                continue
+            ev = evaluate(inst, [int(t) for t in s['items'].split()])
+            if (ev is None or not ev['feasible'] or ev['profit'] != Fraction(s['profit_exact'])
+                    or ev['cardinality'] != int(s['cardinality']) or Fraction(r['profit_exact']) != ev['profit']
+                    or int(r['cardinality']) != ev['cardinality'] or Fraction(r['best_found_exact']) != inst['best']):
+                fail(f'{key}: infeasible or not matching its records ({ev})')
+                continue
+            digest = hashlib.sha256(scaled_bytes(inst, source['scale'], LINE_END[source['scaled_line_end']])).hexdigest()
+            if digest != r['scaled_instance_sha256']:
+                fail(f'{key}: the rebuilt integer instance differs from the one solved')
+                continue
+            mech_good += 1
     print(f'{good} of {len(solutions)} solutions feasible in exact arithmetic, with the recorded profit and number of '
           f'items; against the best-found values: {counts["better"]} better, {counts["equal"]} equal, '
           f'{counts["worse"]} worse')
+    if mech_solutions:
+        print(f'{mech_good} of {len(mech_solutions)} solutions of the variants feasible in exact arithmetic, with the '
+              'recorded profit, number of items and integer instance')
     print(f'{rebuilt} integer instances rebuilt with the SHA-256 of the instance solved'
           + (f'; {recount} neighbourhoods recounted' if recount else ''))
     if failures:

@@ -7,12 +7,18 @@ ablation,ablation,redNb,1000,drops and swaps restricted to 8 listed outgoing ite
 ablation,ablation,B21,1000,21 trajectories; otherwise the reference configuration,600,campaign/reference
 ablation,ablation,noPen,1000,violation-first ranking instead of the adaptive penalty; otherwise the reference configuration,600,campaign/reference
 ablation,ablation,noExp,1000,no explorers: every trajectory intensifies; otherwise the reference configuration,600,campaign/reference
-ablation,ablation,noAbove,1000,no above-record mode: the intensifiers keep their restarts from the best selection and their deletion range; otherwise the reference configuration,600,campaign/reference
+ablation,ablation,noAbove,1000,no above-incumbent mode: the intensifiers keep their restarts from the best selection and their deletion range; otherwise the reference configuration,600,campaign/reference
+above_swap,above_swap,reference,1000,"the reference configuration, run on a second workstation (NVIDIA GeForce RTX 4090) in one session with aboveSwap, interleaved per instance and seed",600,
+above_swap,above_swap,aboveSwap,1000,"swaps only in the above-incumbent mode, run on the second workstation (NVIDIA GeForce RTX 4090) in one session with the reference configuration, interleaved per instance and seed; otherwise the reference configuration",600,above_swap/reference
 interaction,interaction,core,1000,no explorers and no penalty; otherwise the reference configuration,600,campaign/reference
 interaction,interaction,noIntPen,1000,no intensifiers and no penalty; otherwise the reference configuration,600,ablation/noInt
-cooperation,cooperation,noShare,1000,"no sharing: each intensifier restarts from its own best selection, and its own best profit is the threshold of its above-record mode; otherwise the reference configuration",600,campaign/reference
+cooperation,cooperation,noShare,1000,"no sharing: each intensifier restarts from its own best selection, and its own best profit is the threshold of its above-incumbent mode; otherwise the reference configuration",600,campaign/reference
 cooperation,cooperation,B16,1000,16 trajectories; otherwise the reference configuration,600,campaign/reference
 cooperation,cooperation,B16noShare,1000,16 trajectories without sharing; otherwise the reference configuration,600,cooperation/B16
+cooperation,cooperation,B32,1000,32 trajectories; otherwise the reference configuration,600,campaign/reference
+cooperation,cooperation,B32noShare,1000,32 trajectories without sharing; otherwise the reference configuration,600,cooperation/B32
+cooperation,cooperation,B48,1000,48 trajectories; otherwise the reference configuration,600,campaign/reference
+cooperation,cooperation,B48noShare,1000,48 trajectories without sharing; otherwise the reference configuration,600,cooperation/B48
 sensitivity,sensitivity,L2500,1000,L = 2500; otherwise the reference configuration,600,campaign/reference
 sensitivity,sensitivity,L10000,1000,L = 10000; otherwise the reference configuration,600,campaign/reference
 sensitivity,sensitivity,d0.25,1000,deletion range 0.25-1.25 %; otherwise the reference configuration,600,campaign/reference
@@ -28,7 +34,7 @@ tuning,round1_screening,dsmall,,"64 trajectories, 75 % intensifiers, deletion ra
 tuning,round1_screening,dlarge,,"64 trajectories, 75 % intensifiers, deletion range 5-30 %, L = 30000, construction temperature 1",120,
 tuning,round1_screening,Lint3k,,"64 trajectories, 75 % intensifiers, deletion range 2-15 %, L = 30000, L = 3000 for the intensifiers, construction temperature 1",120,
 tuning,round1_screening,B84,,"84 trajectories, 75 % intensifiers, deletion range 2-15 %, L = 30000, construction temperature 1",120,
-tuning,round1_screening,swap,,"64 trajectories, 75 % intensifiers, deletion range 2-15 %, L = 30000, swap moves only above the record, construction temperature 1",120,
+tuning,round1_screening,swap,,"64 trajectories, 75 % intensifiers, deletion range 2-15 %, L = 30000, swap moves only above the incumbent value, construction temperature 1",120,
 tuning,round1_screening,T03,,"64 trajectories, 75 % intensifiers, deletion range 2-15 %, L = 30000, construction temperature 0.3",120,
 tuning,round1_confirmation,D,,"64 trajectories, 75 % intensifiers, deletion range 2-15 %, L = 30000, construction temperature 1",600,
 tuning,round1_confirmation,B84,,"84 trajectories, 75 % intensifiers, deletion range 2-15 %, L = 30000, construction temperature 1",600,
@@ -54,7 +60,13 @@ equal_resources,design,reference,,COTS-CPU with one trajectory on one core,1000,
 equal_resources,design,noInt,,no intensification: the trajectory restarts as an explorer,1000,equal_resources/design/reference
 equal_resources,design,list8,,drops and swaps restricted to 8 listed outgoing items,1000,equal_resources/design/reference
 equal_resources,design,noPen,,violation-first ranking instead of the adaptive penalty,1000,equal_resources/design/reference
-equal_resources,design2,noAbove,,no above-record mode,1000,equal_resources/design/reference
+equal_resources,design2,noAbove,,no above-incumbent mode,1000,equal_resources/design/reference
 equal_resources,design2,list8v,,"drops and swaps restricted to 8 listed outgoing items, evaluated with the AVX2 instructions of the complete neighbourhood",1000,equal_resources/design/reference
 equal_resources,design2,paths,,"the reference configuration, recording the passage to every improvement of the best (data/passages/)",1000,equal_resources/design/reference
 equal_resources,design3,list8vL,,"the variant list8v of design2 with L = 72599, so that its walks last about as long in seconds as those of the reference configuration",1000,equal_resources/design/reference
+scherer,mechanisms,reference,,"reference configuration of the instances of Scherer (2024), run in the same session as its variants: 64 trajectories, 75 % intensifiers, deletion range 1-5 %, L = 30000, construction temperature 1, penalty factor 1.1",60,
+scherer,mechanisms,noInt,,no intensifiers: every trajectory explores; otherwise the reference configuration,60,scherer/mechanisms/reference
+scherer,mechanisms,noAbove,,no above-incumbent mode: the intensifiers keep their restarts from the best selection and their deletion range; otherwise the reference configuration,60,scherer/mechanisms/reference
+scherer,mechanisms,redNb,,drops and swaps restricted to 8 listed outgoing items; otherwise the reference configuration,60,scherer/mechanisms/reference
+scherer,mechanisms,noPen,,violation-first ranking instead of the adaptive penalty; otherwise the reference configuration,60,scherer/mechanisms/reference
+scherer,mechanisms,noShare,,"no sharing: each intensifier restarts from its own best selection, and its own best profit is the threshold of its above-incumbent mode; otherwise the reference configuration",60,scherer/mechanisms/reference

@@ -55,13 +55,24 @@ solution of every instance, which takes a few minutes.
 the original data, recomputes its profit and compares it with the best value distributed with the instance (profits
 within 1e-6 of it count as equal). It also rebuilds the integer instance that COTS-GPU solved, with the coefficients
 multiplied by 1000 and rounded conservatively, and checks its SHA-256. With `--isolation` it recounts the feasible
-neighbours of every solution in exact arithmetic.
+neighbours of every solution in exact arithmetic. It checks in the same way the solutions of the variants run on these
+instances (`solutions/scherer_mechanisms.csv`) against `data/scherer/mechanisms.csv`.
 
 The evaluators have unit tests:
 
 ```sh
 python -m unittest discover -s scripts
 ```
+
+## Executable programs
+
+COTS-GPU and COTS-CPU are distributed as executable programs in a container image, attached to the release of this
+repository as `cots-mdmkp-1.0.0.tar.gz` (51.4 MiB; its SHA-256 is in `executable/SHA256SUMS`). The image runs every
+configuration of the study, including the variants of the mechanism experiments, on any instance in the benchmark
+format, and its results can be checked with the scripts above. `executable/README.md` gives the requirements and the
+commands, `executable/TEST_REPORT.md` compares the image with the runs of the study, and `executable/LICENSE.txt`
+gives the terms of use: free of charge for research, teaching and evaluation. The source code is available from the
+corresponding author upon reasonable request.
 
 ## Contents
 
@@ -81,8 +92,9 @@ python -m unittest discover -s scripts
 - The mechanism experiments of the manuscript on the GPU, on six instances with 1000 items, with `data/variants.csv`
   describing every variant and the runs it is paired with:
   - `data/ablation/`: 6 variants that each remove or restrict one component, on 6 instances with seeds 1 to 3 and runs of 600 s (108 runs).
+  - `data/above_swap/`: the variant whose above-incumbent mode admits only swaps and the reference configuration, run on a second workstation (NVIDIA GeForce RTX 4090) in one session, interleaved per instance and seed, on 6 instances with seeds 1 to 5 and runs of 600 s (60 runs).
   - `data/interaction/`: 2 variants that remove two components, on 6 instances with seeds 1 to 3 and runs of 600 s (36 runs).
-  - `data/cooperation/`: 3 variants without the sharing of the best selection or with 16 trajectories, on 6 instances with seeds 1 to 3 and runs of 600 s (54 runs).
+  - `data/cooperation/`: 7 variants: 84 trajectories without the sharing of the best selection, and 16, 32 or 48 trajectories with and without it, on 6 instances with seeds 1 to 3 and runs of 600 s (126 runs).
   - `data/sensitivity/`: 8 variants that each change one parameter, on 6 instances with seeds 1 to 2 and runs of 600 s (96 runs).
   - `data/behaviour/`: the reference configuration on the same 6 instances with seed 1 and runs of 600 s, sampled every 5 s without altering the search (`samples.csv`; 6 runs).
   - `data/tuning/`: the two rounds of the selection of the configuration, each with a screening and a confirmation, on 13 instances with seeds 1 to 3 and runs of 120 s or 600 s (234 runs).
@@ -98,7 +110,7 @@ python -m unittest discover -s scripts
   on one core and its variants), all described in `data/variants.csv`.
 - `data/passages/`: the passages to the improvements of the best value in the runs `design2/paths`.
   `events.csv` (4898 rows) has one row per improvement: trajectory, time, profit, `kind` (0 construction, 1 tabu
-  walk), `above` (1 when the improving move was taken in the above-record mode), `move` (0 addition, 1 drop, 2 swap,
+  walk), `above` (1 when the improving move was taken in the above-incumbent mode), `move` (0 addition, 1 drop, 2 swap,
   -1 construction), `len` (consecutive infeasible selections visited since the walk last held a feasible one),
   `maxrows` and `maxviol` (largest number of violated rows and largest total violation along the passage), `maxrank`
   and `lastrank` (largest rank of an outgoing item along the passage, including its last move, and the rank of the
@@ -114,6 +126,11 @@ python -m unittest discover -s scripts
   the add/drop/swap neighbourhood of the solution and its feasible and improving neighbours (0
   isolated solutions), and the SHA-256 of the integer instance, kernel and host files. `prescribed_correlation` is 1
   for the instances generated with prescribed correlation structures.
+- `data/scherer/mechanisms.csv`: the 5 variants that remove or restrict one component of the design, run on
+  the 12 instances of Scherer (2024) on which the run of 60 s stays below the distributed best
+  value, with seeds 1 to 3 and runs of 60 s, together with the reference configuration run in the same
+  session (216 runs): exact profit, its gap to the distributed best value, number of items, time at which the run
+  reaches its best value, iterations, and the SHA-256 of the integer instance, kernel and host files.
 - `data/isolation.csv`: for the best solution of every benchmark instance, the size of its add/drop/swap
   neighbourhood, the number of feasible neighbours and the number of feasible neighbours with a higher profit.
 - `data/code_digests.csv`: the SHA-256 digests of the kernel and host files of each GPU experiment;
@@ -121,10 +138,12 @@ python -m unittest discover -s scripts
 - `solutions/`: the solution of every run, as selected items numbered from 0, in one file per experiment;
   `best/n<items>_<instance>.json` holds the best solution of each benchmark instance (the smallest seed attaining the
   best value of the campaign).
+- `executable/`: the README, licence and test report of the executable programs, and the SHA-256 of the image archive.
 - `PUBLIC_EXPORT_MANIFEST.json`: export date, number of runs of each experiment and SHA-256 of every file.
 
-The implementations of COTS are maintained separately; `data/code_digests.csv` and
-`data/equal_resources/programs.csv` identify the files of every run.
+The source code of COTS is maintained separately; `data/code_digests.csv` and `data/equal_resources/programs.csv`
+identify the files of every run, and the executable programs report the digests of the sources of their kernels
+(`executable/README.md`).
 
 ## References
 
